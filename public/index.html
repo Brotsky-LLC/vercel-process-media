@@ -1,0 +1,182 @@
+<!doctype html>
+<!--
+  Status page for the image service. It only calls the public
+  GET /v1/health route, so it shows whether the functions answer; it never
+  processes an image and needs no token. No third-party requests.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Image Processing Service</title>
+    <style>
+      :root {
+        --bg: #f5f7fa;
+        --card: #ffffff;
+        --text: #0c3060;
+        --muted: #4a5a70;
+        --border: #d7dee8;
+        --ok: #137a3d;
+        --ok-bg: #e3f4ea;
+        --down: #b42318;
+        --down-bg: #fdeceb;
+        --wait: #3078c0;
+        --wait-bg: #e6f0fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #07172e;
+          --card: #0c2547;
+          --text: #e8eef7;
+          --muted: #a9b8cc;
+          --border: #1f3d66;
+          --ok: #6ee7a0;
+          --ok-bg: #0f3a26;
+          --down: #ff9b92;
+          --down-bg: #4a1714;
+          --wait: #7cc4ec;
+          --wait-bg: #10325a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 480px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 20px 0;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--wait);
+        background: var(--wait-bg);
+      }
+      .status::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .status[data-state="ok"] {
+        color: var(--ok);
+        background: var(--ok-bg);
+      }
+      .status[data-state="down"] {
+        color: var(--down);
+        background: var(--down-bg);
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 16px;
+        margin: 0;
+        font-size: 14px;
+      }
+      dt {
+        color: var(--muted);
+      }
+      dd {
+        margin: 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        overflow-wrap: anywhere;
+      }
+      button {
+        margin-top: 20px;
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Image Processing Service</h1>
+      <p>Image and video processing service.</p>
+      <div class="status" id="status" data-state="checking" role="status">
+        Checking…
+      </div>
+      <dl>
+        <dt>API</dt>
+        <dd id="api">–</dd>
+        <dt>Response time</dt>
+        <dd id="latency">–</dd>
+        <dt>Last checked</dt>
+        <dd id="checked">–</dd>
+        <dt>Health check</dt>
+        <dd>GET /v1/health</dd>
+      </dl>
+      <button type="button" id="recheck">Check again</button>
+    </main>
+    <script>
+      const statusEl = document.getElementById("status");
+      const apiEl = document.getElementById("api");
+      const latencyEl = document.getElementById("latency");
+      const checkedEl = document.getElementById("checked");
+
+      function show(state, label) {
+        statusEl.dataset.state = state;
+        statusEl.textContent = label;
+      }
+
+      async function check() {
+        show("checking", "Checking…");
+        const started = performance.now();
+        try {
+          const res = await fetch("/v1/health", { cache: "no-store" });
+          const body = await res.json();
+          latencyEl.textContent = `${Math.round(performance.now() - started)} ms`;
+          if (res.ok && body.ok === true) {
+            apiEl.textContent = body.api ?? "–";
+            show("ok", "Operational");
+          } else {
+            show("down", `Not healthy (HTTP ${res.status})`);
+          }
+        } catch {
+          latencyEl.textContent = "–";
+          show("down", "Not reachable");
+        }
+        checkedEl.textContent = new Date().toLocaleTimeString();
+      }
+
+      document.getElementById("recheck").addEventListener("click", check);
+      check();
+      setInterval(check, 30000);
+    </script>
+  </body>
+</html>

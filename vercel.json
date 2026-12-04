@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "bun install --frozen-lockfile",
+  "outputDirectory": "public",
+  "functions": {
+    "api/v1/process-image.ts": {
+      "maxDuration": 120,
+      "excludeFiles": "node_modules/@img/*linuxmusl*/**"
+    },
+    "api/v1/health.ts": {
+      "maxDuration": 10
+    },
+    "api/v1/process-video.ts": {
+      "maxDuration": 300,
+      "includeFiles": "node_modules/{ffmpeg-static,@derhuerst/ffprobe-static}/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/v1/:path*",
+      "destination": "/api/v1/:path*"
+    }
+  ]
+}
