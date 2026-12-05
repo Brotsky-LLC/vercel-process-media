@@ -1,5 +1,6 @@
 // GENERATED from Montserrat Bold (latin, weight 700), SIL Open Font License 1.1
-// (https://openfontlicense.org). Glyph outlines only. Do not edit by hand.
+// See LICENSE-Montserrat.txt for the copyright notice and license.
+// Glyph outlines only. Do not edit by hand.
 import type { GlyphSet } from "./glyphSet";
 
 // biome-ignore format: generated, one glyph per line
