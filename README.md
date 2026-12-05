@@ -5,9 +5,9 @@ A small Vercel project for image work (sharp) and video and audio work
 sharp's native library and the ffmpeg binaries, and so the code that decodes
 uploaded media cannot reach your database.
 
-**It has no access to anything.** No database, no cloud keys. Its only secret
-is its own bearer token. The operation comes in inline or through a presigned
-GET link; the result goes back inline or through a presigned PUT link.
+The service needs no database credentials or cloud keys. The operation comes
+in inline or through a presigned GET link. The result goes back inline or
+through a presigned PUT link.
 
 ## Image operations (`POST /v1/process-image`)
 
@@ -66,6 +66,9 @@ endpoint and never staged to disk.
    runs glibc.
 
 Locally, `bun run dev` serves the video endpoint on http://localhost:3999.
+Keep the bearer token on trusted application servers. Those callers supply
+the storage links, and should use application-controlled links for image and
+video processing.
 
 ## Tests
 
@@ -75,7 +78,14 @@ bun test
 bun run typecheck
 ```
 
+## Credits
+
+[Brotsky, LLC](https://www.brotskydesigns.com) built this service for
+[MyGuardForce](https://www.myguardforce.com). Pull requests are managed with
+[PRLane](https://www.prlane.com).
+
 ## License
 
-MIT © Brotsky, LLC. The photo-stamp glyphs are outlines from Montserrat Bold,
-licensed under the SIL Open Font License 1.1.
+The service code is [MIT licensed](LICENSE) © Brotsky, LLC. The photo-stamp
+glyph outlines are derived from Montserrat Bold and distributed under the
+[SIL Open Font License 1.1](LICENSE-Montserrat.txt).
