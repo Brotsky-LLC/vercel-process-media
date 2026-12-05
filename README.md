@@ -1,10 +1,8 @@
-# vercel-process-media
+# Process images, video, and audio on Vercel
 
-<p>
-  <a href="https://www.prlane.com/"><img src="https://www.prlane.com/brand/prlane/prlane-symbol-dark.png" alt="" height="24" align="absmiddle"> Proudly uses PRLane</a>
-  &nbsp;·&nbsp;
-  <a href="https://www.brotskydesigns.com/"><img src="https://www.brotskydesigns.com/apple-touch-icon.png" alt="" height="24" align="absmiddle"> By Brotsky, LLC</a>
-</p>
+Vercel Process Media is a deployable, token-authenticated HTTP service for image operations with sharp and audio and video operations with FFmpeg.
+
+[API contract](./src/contract.ts) · [License](./LICENSE)
 
 A small Vercel project for image work (sharp) and video and audio work
 (ffmpeg). Run it as its own project so your main app's functions stop shipping
@@ -14,14 +12,6 @@ uploaded media cannot reach your database.
 The service needs no database credentials or cloud keys. The operation comes
 in inline or through a presigned GET link. The result goes back inline or
 through a presigned PUT link.
-
-## Used by
-
-<p>
-  <a href="https://www.myguardforce.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.myguardforce.com/myguardforce-logo-dark.svg"><img src="https://www.myguardforce.com/myguardforce-logo.png" alt="" height="24" align="absmiddle"></picture> MyGuardForce</a>
-</p>
-
-MyGuardForce uses the original service to process media.
 
 ## Image operations (`POST /v1/process-image`)
 
@@ -91,6 +81,18 @@ bun install
 bun test
 bun run typecheck
 ```
+
+## Frequently asked questions
+
+### How do I submit media to the service?
+
+Send supported input inline or through a presigned GET URL. See the image and video operation tables for the supported payloads and output options.
+
+## Credits
+
+[Brotsky, LLC](https://www.brotskydesigns.com) built this service for
+[MyGuardForce](https://www.myguardforce.com). Pull requests are managed with
+[PRLane](https://www.prlane.com).
 
 ## License
 
